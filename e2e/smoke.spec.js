@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 // and on https://corey.sciu.to/projects/.
 const APP = '/';
 const PREVIEW = 'preview.png';
-const READY = '#app';
+const READY = '#chart .row';
 
 test('app loads without errors @desktop', async ({ page }) => {
   const errors = [];
