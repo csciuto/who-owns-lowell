@@ -15,4 +15,11 @@ function popPosition(ref, w, h, vw, vh) {
   return { x, y };
 }
 
-if (typeof module !== 'undefined') module.exports = { tipLeft, popPosition };
+// Index of the section on screen: the last whose top has passed `line` (0 if none has).
+function currentSection(tops, line) {
+  let cur = 0;
+  tops.forEach((t, i) => { if (t <= line) cur = i; });
+  return cur;
+}
+
+if (typeof module !== 'undefined') module.exports = { tipLeft, popPosition, currentSection };
