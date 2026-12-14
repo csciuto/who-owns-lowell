@@ -1,10 +1,10 @@
-# __TITLE__
+# Who owns Lowell
 
-**Live:** [corey.sciu.to/__NAME__](https://corey.sciu.to/__NAME__/)
+**Live:** [corey.sciu.to/who-owns-lowell](https://corey.sciu.to/who-owns-lowell/)
 
 How it's built: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-__DESCRIPTION__
+The largest landowners in Lowell, Massachusetts, by mapped parcel acreage.
 
 Built with [Claude Code](https://claude.com/claude-code).
 

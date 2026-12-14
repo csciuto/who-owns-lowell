@@ -1,4 +1,4 @@
-# How __TITLE__ is built
+# How Who owns Lowell is built
 
 A static site: HTML, CSS and plain JavaScript, no framework and no bundler. Everything runs in the browser.
 

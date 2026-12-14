@@ -1,5 +1,5 @@
 {
-  "name": "__NAME__",
+  "name": "who-owns-lowell",
   "private": true,
   "scripts": {
     "serve": "python3 -m http.server 8090",
