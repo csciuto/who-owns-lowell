@@ -33,7 +33,7 @@ test('the script listings load from scripts/', async ({ page }) => {
 
 test('a footnote opens its note and jumps to the list', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#ref-area-1').click();
+  await page.locator('#ref-area-1').click();  // in the header: no scroll needed
   const pop = page.locator('.fnpop');
   await expect(pop).toContainText('Note 1');
   await expect(pop).toContainText('13.61 sq mi');
@@ -44,7 +44,11 @@ test('a footnote opens its note and jumps to the list', async ({ page }) => {
 
 test('a footnote inside the dialog keeps it open @desktop', async ({ page }) => {
   await page.goto('/#methods');
-  await page.locator('#ref-secant-1').click();
+  // Any scroll closes popups, so let the click's scroll-into-view settle first.
+  const ref = page.locator('#ref-secant-1');
+  await ref.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  await ref.click();
   await expect(page.locator('.fnpop')).toContainText('sec(42.643°)');
   await expect(page.locator('#methods')).toBeVisible();
 });
