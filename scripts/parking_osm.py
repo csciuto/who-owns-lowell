@@ -141,7 +141,6 @@ def lowell_boundary():
 
 def owners_under(geom):
     """{owner: acres} of MassGIS parcels underneath a shape (EPSG:26986)."""
-    from shapely.geometry import mapping
     x0, y0, x1, y1 = geom.bounds
     q = {"where": r.LOWELL, "geometry": f"{x0},{y0},{x1},{y1}", "geometryType": "esriGeometryEnvelope",
          "inSR": "26986", "spatialRel": "esriSpatialRelIntersects", "outFields": "LOC_ID,OWNER1",

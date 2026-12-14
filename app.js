@@ -55,7 +55,7 @@ const route = () => { if (location.hash === '#methods') openM(); };
 route();
 window.addEventListener('hashchange', route);
 
-let pop = null, popRef = null;
+let pop = null, popRef = null, popAt = 0;
 const closePop = () => { if (pop) { pop.remove(); pop = null; popRef = null; } };
 const jump = (id) => {
   const t = document.getElementById(id);
@@ -81,13 +81,14 @@ document.querySelectorAll('sup.fn a').forEach((a) => a.addEventListener('click',
   go.addEventListener('click', () => { closePop(); jump(key); });
   head.append(lab, go); pop.append(head);
   pop.append(li.querySelector('.nt').cloneNode(true));
-  document.body.append(pop); popRef = a;
+  document.body.append(pop); popRef = a; popAt = performance.now();
   const { x, y } = popPosition(a.getBoundingClientRect(), pop.offsetWidth, pop.offsetHeight,
     document.documentElement.clientWidth, window.innerHeight);
   pop.style.left = x + 'px'; pop.style.top = y + 'px';
 }));
 document.addEventListener('click', (e) => { if (pop && !pop.contains(e.target)) closePop(); });
-document.addEventListener('scroll', closePop, true);
+// Scrolling closes the popup, except the scroll-into-view that came with the click that opened it.
+document.addEventListener('scroll', () => { if (performance.now() - popAt > 400) closePop(); }, true);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (pop) closePop(); else closeM(); } });
 document.querySelectorAll('ol.notes .ups a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jump(a.getAttribute('href').slice(1)); }));
 
