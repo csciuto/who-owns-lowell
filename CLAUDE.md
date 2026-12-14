@@ -16,3 +16,7 @@ tests pass.
 - `READY` in `e2e/smoke.spec.js` should be an element that only appears once the app has rendered.
 - The repo's description, homepage URL and `corey-app` topic list it on https://corey.sciu.to/projects/. Keep
   the description to one plain sentence.
+- Started as a claude.ai artifact ("Who owns Lowell"). The numbers in `index.html` were typed in from the scripts'
+  output on 2026-12-13; nothing regenerates them. If you rerun `scripts/`, update the page by hand and reread the
+  prose.
+- The Methods & data listings are fetched from `scripts/*.py`, so edit the scripts, not the page, to change them.

@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 // and on https://corey.sciu.to/projects/.
 const APP = '/';
 const PREVIEW = 'preview.png';
-const READY = '#app';
+const READY = '#chart .row';
 
 test('app loads without errors @desktop', async ({ page }) => {
   const errors = [];
@@ -29,7 +29,7 @@ test('footer shows a contact and the version', async ({ page }) => {
 test('contact and a link back to the projects page', async ({ page }) => {
   for (const p of [APP]) {
     await page.goto(p);
-    await expect(page.getByText(/corey\.sciuto\+\w+@gmail\.com/).first()).toBeAttached();
+    await expect(page.getByText(/corey\.sciuto\+[\w-]+@gmail\.com/).first()).toBeAttached();
     await expect(page.locator('a[href="https://corey.sciu.to/projects/"]').first()).toBeAttached();
   }
 });
