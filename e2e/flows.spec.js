@@ -44,11 +44,7 @@ test('a footnote opens its note and jumps to the list', async ({ page }) => {
 
 test('a footnote inside the dialog keeps it open @desktop', async ({ page }) => {
   await page.goto('/#methods');
-  // Any scroll closes popups, so let the click's scroll-into-view settle first.
-  const ref = page.locator('#ref-secant-1');
-  await ref.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(200);
-  await ref.click();
+  await page.locator('#ref-secant-1').click();  // scrolls into view first: the popup must survive that
   await expect(page.locator('.fnpop')).toContainText('sec(42.643°)');
   await expect(page.locator('#methods')).toBeVisible();
 });
@@ -56,4 +52,13 @@ test('a footnote inside the dialog keeps it open @desktop', async ({ page }) => 
 test('phone tables label each cell with its column', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#m-check td').first()).toHaveAttribute('data-l', 'Owner');
+});
+
+test('scrolling the page closes a footnote popup', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#ref-area-1').click();
+  await expect(page.locator('.fnpop')).toHaveCount(1);
+  await page.waitForTimeout(500);
+  await page.mouse.wheel(0, 400);
+  await expect(page.locator('.fnpop')).toHaveCount(0);
 });

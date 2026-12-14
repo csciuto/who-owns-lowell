@@ -22,7 +22,7 @@ LOWELL = "TOWN_ID=160"
 # The layer is stored in Web Mercator (EPSG:3857). Its Shape__Area field is the
 # area of the polygon as drawn on that flat map, which overstates ground area
 # by 1/cos^2(latitude). Lowell's parcels sit between 42.61 and 42.67 N; 42.643
-# is their area-weighted centre, and using one latitude for the whole city
+# is their area-weighted center, and using one latitude for the whole city
 # moves results < 0.15%.
 LAT = 42.643
 SQM_PER_ACRE = 4046.8564224
