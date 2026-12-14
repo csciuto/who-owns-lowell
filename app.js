@@ -92,6 +92,23 @@ document.addEventListener('scroll', () => { if (performance.now() - popAt > 400)
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (pop) closePop(); else closeM(); } });
 document.querySelectorAll('ol.notes .ups a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jump(a.getAttribute('href').slice(1)); }));
 
+// Sections: the link for the section on screen is marked current (and named in the phone bar); on a phone the
+// Sections button opens the list and picking a section closes it.
+const toc = document.getElementById('toc'), toggle = document.getElementById('toc-toggle'), now = document.getElementById('toc-now');
+const links = [...toc.querySelectorAll('a')];
+const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
+const setOpen = (open) => { toc.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); };
+toggle.addEventListener('click', () => setOpen(!toc.classList.contains('open')));
+links.forEach((a) => a.addEventListener('click', () => setOpen(false)));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toc.classList.contains('open')) { setOpen(false); toggle.focus(); } });
+const mark = () => {
+  const cur = currentSection(targets.map((t) => t.getBoundingClientRect().top), window.innerHeight / 3);
+  links.forEach((a, i) => a.setAttribute('aria-current', String(i === cur)));
+  now.textContent = cur ? links[cur].textContent : '';
+};
+window.addEventListener('scroll', mark, { passive: true });
+mark();
+
 // The listings are the files in scripts/, fetched so the page and the repo can't drift apart.
 // Built-up URLs miss the deploy's ?v= stamp, so add it here.
 const v = document.querySelector('[title="Version"]').textContent;

@@ -20,7 +20,22 @@
 <body>
 
 <div class="top"></div>
-<header class="wrap">
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Sections">
+  <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-list"><span aria-hidden="true">☰</span> Sections<span class="toc-now" id="toc-now"></span></button>
+  <ol class="toc-list" id="toc-list">
+    <li><a href="#top">Overview</a></li>
+    <li><a href="#ranking">Largest landowners</a></li>
+    <li><a href="#city-vs-uml">City vs. UMass Lowell</a></li>
+    <li><a href="#city-land">The city's 902 acres</a></li>
+    <li><a href="#state-uml">State parks and UMass</a></li>
+    <li><a href="#parking">Parking</a></li>
+    <li><a href="#verify">Check the numbers</a></li>
+    <li><a href="#notes">Notes</a></li>
+  </ol>
+</nav>
+<div class="content">
+<header class="wrap" id="top">
   <p class="kick">Lowell, Massachusetts · assessor parcels, FY2026</p>
   <h1>The City of Lowell owns more land than the next seven landholders combined</h1>
   <p class="dek">Lowell has 13.61 square miles of land,<sup class="fn"><a href="#note-area" id="ref-area-1" aria-label="Note 1">[1]</a></sup> or about 8,710 acres at 640 acres to the square mile. City government holds 902 acres of it (1.41 sq mi, about 10%) across 581 parcels. UMass Lowell, counting land titled to both the Commonwealth and the UMass Building Authority, holds 148. Every number here can be checked against a public state database in a click or two.</p>
@@ -334,6 +349,8 @@
   <p>Data: MassGIS Property Tax Parcels (Commonwealth of Massachusetts), from City of Lowell assessor records. Parking outlines © OpenStreetMap contributors, available under the Open Database License. Analysis and code: reproduce.py and parking_osm.py, in Methods &amp; data.</p>
   <p>Questions: corey.sciuto+who-owns-lowell@gmail.com · <a href="https://corey.sciu.to/projects/">More projects</a> · <span class="version" title="Version">dev</span></p>
 </footer>
+</div>
+</div>
 
 <script src="layout.js"></script>
 <script src="app.js"></script>

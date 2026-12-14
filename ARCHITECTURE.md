@@ -19,8 +19,10 @@ Dev only: Node's test runner, Python `unittest` with shapely, Playwright + axe-c
 ```
 index.html                 the essay, notes, and the Methods & data dialog
 style.css                  styles and theme tokens (light and dark)
-layout.js                  pure: tipLeft() tooltip placement, popPosition() footnote popup placement
-app.js                     tooltip, dialog (also opened by #methods), footnote popups, script listings, copy buttons
+layout.js                  pure: tipLeft() tooltip placement, popPosition() footnote popup placement,
+                           currentSection() for the sections nav
+app.js                     sections nav, tooltip, dialog (also opened by #methods), footnote popups, script listings,
+                           copy buttons
 scripts/reproduce.py       MassGIS queries → acres per owner group, city use codes, DCR and UMass breakdowns
 scripts/parking_osm.py     OpenStreetMap extract → parking and cemetery acres on MassGIS parcels
 scripts/test_*.py          unittest; LIVE=1 adds checks against MassGIS and OpenStreetMap
@@ -48,6 +50,9 @@ flowchart LR
 - **Owner groups are SQL `where` clauses** sent to MassGIS, listed on the page and in `GROUPS`.
 - **Listings stay in sync.** The dialog's code blocks fetch `scripts/*.py` at load (with the `?v=` stamp added by
   hand, since the deploy can't see built-up URLs), so the page shows exactly what's in the repo.
+- **Sections.** A static list of links (`#toc`) is a sticky sidebar from 1100px up; below that it's a bar pinned to
+  the top with a Sections button. The section on screen is the last whose top has passed a third of the way down;
+  its link gets `aria-current` and its name shows in the phone bar. Same pattern as ma-question-7.
 - **Phone tables.** Below 600px, `.stack` tables become one card per row; `app.js` copies each column header into
   its cells' `data-l` for the CSS labels.
 

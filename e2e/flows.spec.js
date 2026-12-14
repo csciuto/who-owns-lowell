@@ -62,3 +62,29 @@ test('scrolling the page closes a footnote popup', async ({ page }) => {
   await page.mouse.wheel(0, 400);
   await expect(page.locator('.fnpop')).toHaveCount(0);
 });
+
+test('the sidebar lists every section and marks the one on screen @desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const toc = page.locator('#toc');
+  await expect(toc.locator('a')).toHaveCount(8);
+  await expect(page.locator('#toc-toggle')).toBeHidden();
+  await expect(toc.locator('a[aria-current="true"]')).toHaveText('Overview');
+  await toc.getByRole('link', { name: 'Parking' }).click();
+  await expect(toc.locator('a[aria-current="true"]')).toHaveText('Parking');
+  const box = await toc.boundingBox();
+  expect(box.y).toBeLessThan(40);   // still in view: it sticks
+});
+
+test('on a phone, a Sections button opens the list and picking one closes it', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone layout');
+  await page.goto('/');
+  const toggle = page.locator('#toc-toggle');
+  await expect(page.locator('#toc-list')).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.locator('#toc-list').getByRole('link', { name: 'Parking' }).click();
+  await expect(page.locator('#toc-list')).toBeHidden();
+  await expect(page.locator('#toc-now')).toHaveText('Parking');
+  await expect(toggle).toBeInViewport();
+});
